@@ -1,11 +1,12 @@
 cmake_minimum_required( VERSION 3.20 )
 cmake_policy( SET CMP0118 NEW )
 
+project( WPS )
+
 enable_language( C )
 enable_language( CXX )
 enable_language( Fortran )
 
-project( WPS )
 set( EXPORT_NAME          ${PROJECT_NAME} )
 set( INTERNAL_GRIB2_PATH  ${CMAKE_INSTALL_PREFIX}/grib2 )
 

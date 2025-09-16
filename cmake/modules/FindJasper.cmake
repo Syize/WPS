@@ -7,10 +7,14 @@
 
 find_package( PkgConfig )
 pkg_check_modules( PC_Jasper QUIET Jasper )
+
+set(CMAKE_INCLUDE_PATH "/usr/include/jasper-1.900.1" ${CMAKE_INCLUDE_PATH})
+set(CMAKE_LIBRARY_PATH "/usr/lib/jasper-1.900.1" ${CMAKE_LIBRARY_PATH})
+
 # set(CMAKE_FIND_DEBUG_MODE TRUE)
 find_path(
           Jasper_INCLUDE_DIR
-          NAMES jasper/jasper.h # Make it so we go up one dir
+          NAMES jasper.h # Make it so we go up one dir
           # Hints before PATHS
           HINTS ${Jasper_ROOT} ${JASPERINC} ${JASPER_PATH} ENV Jasper_ROOT ENV JASPERINC ENV JASPER_PATH
           PATHS ${PC_Jasper_INCLUDE_DIRS}
@@ -26,8 +30,8 @@ find_library(
             )
 
 # Ripped from https://github.com/Kitware/CMake/blob/master/Modules/FindJasper.cmake
-if( Jasper_INCLUDE_DIR AND EXISTS "${Jasper_INCLUDE_DIR}/jasper/jas_config.h")
-  file(STRINGS "${Jasper_INCLUDE_DIR}/jasper/jas_config.h" jasper_version_str REGEX "^#define[\t ]+JAS_VERSION[\t ]+\".*\".*")
+if( Jasper_INCLUDE_DIR AND EXISTS "${Jasper_INCLUDE_DIR}/jas_config.h")
+  file(STRINGS "${Jasper_INCLUDE_DIR}/jas_config.h" jasper_version_str REGEX "^#define[\t ]+JAS_VERSION[\t ]+\".*\".*")
   string(REGEX REPLACE "^#define[\t ]+JAS_VERSION[\t ]+\"([^\"]+)\".*" "\\1" Jasper_VERSION_STRING "${jasper_version_str}")
 endif()
 # set(CMAKE_FIND_DEBUG_MODE FALSE)
